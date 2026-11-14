@@ -1,0 +1,18 @@
+.claude
+.tmp
+.cache
+
+# cluster credentials: never tracked, wherever they end up
+kubeconfig
+*.kubeconfig
+kubeconfig-*
+admin.conf
+*.key
+*.pem
+*.crt
+
+# VM disks, images and cloud-init seeds
+*.qcow2
+*.img
+*.iso
+*.raw
