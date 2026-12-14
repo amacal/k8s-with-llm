@@ -88,11 +88,12 @@ computed_queries:
   grep: "grep -r '<term>' .history/*/*.yml"
 
 # ---------------------------------------------------------------------------
-# validation: no script — an agent checks these directly with Grep/Glob at close time
+# validation: no script — an agent checks these directly with Grep/Glob at close time,
+# except the read-only YAML parse below, which no Grep can answer
 # ---------------------------------------------------------------------------
 validation:
   checks:
-    - "the entry parses as YAML — confirm with whatever Python/yaml is actually available in the devcontainer at close time (check first, don't assume a specific interpreter path)"
+    - "the entry parses as YAML — checked with the same read-only parse command as .index/schema.yml's YAML well-formedness check (python3 -I -c 'import sys,yaml; [yaml.safe_load(open(p)) for p in sys.argv[1:]]' <entry> — the devcontainer image ships python3-yaml for this; if it is missing in an older image, use a venv under .tmp/ rather than skipping this check)"
     - "the entry's filename date matches its own date: field exactly"
     - "the entry's filename slug matches slug_algorithm(title) exactly"
     - "session's fields_in_order are all present, none omitted, none extra"

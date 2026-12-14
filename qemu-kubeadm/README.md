@@ -91,7 +91,7 @@ build; to move to a newer one, pick a newer directory from
 <https://cloud.debian.org/images/cloud/trixie/> and update `SERIAL`:
 
 ```bash
-SERIAL=20261111-2659
+SERIAL=20261209-2687
 BASE=.cache/qemu-kubeadm/debian-13-generic-amd64-$SERIAL.qcow2
 mkdir -p .cache/qemu-kubeadm
 if [ ! -f "$BASE" ]; then

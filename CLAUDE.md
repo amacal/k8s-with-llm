@@ -62,7 +62,13 @@ exercise content.
 - Ask one question at a time, in a chat response of about 20 lines or fewer.
   Never bundle multiple questions into a single message, even at points that
   traditionally call for several (e.g. the three-level depth check below) —
-  ask the first, wait for the answer, then ask the next.
+  ask the first, wait for the answer, then ask the next. "One question" means
+  one decision or one exercise step — a small cluster of related edits to a
+  manifest followed by a single prediction is one step — not one atomic
+  fact, and it has one ask, never a "what" half and a "why" half in the same
+  message (the sibling configuration-management repo measured both: steps
+  cut too fine left you lost, and the second half of a two-part question
+  regularly went unanswered).
 - When an API field or resource kind comes up for the first time, show the
   real context the cluster itself provides rather than the answer: a
   condensed excerpt of `kubectl explain <kind>.<field.path>` run in that
@@ -130,7 +136,13 @@ Stay on a concept until you can explain it from three levels:
 - **Design rationale** — why it's shaped this way, what tradeoff it
   represents (a Deployment over a bare Pod, a readiness probe over a
   liveness probe, a headless Service over a ClusterIP, requests over
-  limits, a static pod over a DaemonSet).
+  limits, a static pod over a DaemonSet). The alternative a rationale argues
+  against is itself written and applied at least once, with its own
+  prediction, whenever it fits the exercise's cluster (a bare Pod deleted
+  beside a Deployment's pod, the liveness probe that kills a slow-starting
+  container) — a rationale resting on an unconfirmed prediction is exactly
+  where a wrong mental model hides; one argued only in dialogue is recorded
+  as such in `not_completed`.
 
 One mechanism understood at all three levels is worth more than five
 understood only at the first. Do not advance to the next concept until this
@@ -212,46 +224,58 @@ write agent's report, the same way a branch or future-target decision
 already is — never mechanical, never skipped just because it's easier not
 to decide.
 
-There is no dedicated retention-check session or task of any kind — no
-extra `kind`, no standalone sitting, nothing scheduled onto the calendar as
-its own event. A pending check is only ever resolved by organic evidence:
-whenever closing any later session finds that session's own
-`prerequisites.yml` or `uses_concepts.yml` naming a concept with a pending
-cold-run, and that session applied it correctly and unaided — no hint
-needed, nothing in its own `corrections`/`bugs_found` tied to it — that use
-*is* the retention check, passed. Resolve the cold-run right there, as a
-small direct edit folded into that session's own ordinary close (see
-"Session closing ritual") — no separate task, no extra session, no extra
+There is no dedicated retention-check session or task of any kind — no extra
+`kind`, no standalone sitting, nothing scheduled onto the calendar as its own
+event. Checks are also invisible from your side of the dialogue: nothing in a
+session announces, frames, or flags a question as a retention check — a due or
+failed concept simply appears where the session's own material naturally leans
+on it, asked the same way as any other question, so every session keeps moving
+forward on new material while the record quietly accumulates. A check is only
+ever resolved by organic evidence: whenever closing any later session finds
+that session's own `prerequisites.yml` or `uses_concepts.yml` naming a concept
+with a pending or failed cold-run, and that session applied it correctly and
+unaided — no hint needed, nothing in its own `corrections`/`bugs_found` tied
+to it — that use *is* the retention check, passed. Resolve the cold-run right
+there, as a small direct edit folded into that session's own ordinary close
+(see "Session closing ritual") — no separate task, no extra session, no extra
 fork beyond whatever that close already uses. This is a judgment call stated
-explicitly in that close's report (which concept, which session, why the
-use counts as genuinely fluent) — a concept merely mentioned in passing, or
-only reused with heavy hinting, doesn't qualify as evidence either way, and
-is left pending. If instead a later session shows the concept used
-incorrectly, or only recovered with a hint, that's a real failure, not
-silence — record it the same way (see below).
+explicitly in that close's report (which concept, which session, why the use
+counts as genuinely fluent) — a concept merely mentioned in passing, or only
+reused with heavy hinting, doesn't qualify as evidence either way, and is left
+pending. If instead a later session shows the concept used incorrectly, or
+only recovered with a hint, that's a real failure, not silence — record it the
+same way (see below). The same holds for a foundational concept that has no
+cold-run at all: a later session that visibly uses it incorrectly or only with
+a hint opens a new cold-run for it directly at `status: failed`, so a
+recurring misconception gets tracked instead of being re-corrected session
+after session unnoticed.
 
-Because nothing resolves a due concept except a session that happens to
-need it, topic selection (see "Session selection") weighs due concepts
-directly when choosing what's next: among otherwise-comparable candidates,
-prefer one that would naturally put a concept with a pending cold-run to
-use again — as a prerequisite, a point of comparison, or a building
-block — over an equally-good one that wouldn't, so the concept gets a real
-chance to be exercised again soon rather than only by luck. Checks on
-closely-linked concepts still share one due date, scheduled together at
-write time rather than drifting apart — when weighing due concepts here, a
-candidate that would naturally exercise a whole cluster at once is
-especially preferred over one touching only part of it, since each concept
-in the cluster still gets judged and recorded passed or failed
-independently. This is a preference that shapes which real topic comes
-next, never a license to invent a check-shaped candidate that wouldn't
-otherwise be a reasonable exercise in its own right.
+Because nothing resolves a due concept except a session that happens to need
+it, topic selection (see "Session selection") weighs due concepts directly
+when choosing what's next: among otherwise-comparable candidates, prefer one
+that would naturally put a concept with a due pending or a failed cold-run to
+use again — as a prerequisite, a point of comparison, or a building block —
+over an equally-good one that wouldn't, so the concept gets a real chance to
+be exercised again soon rather than only by luck. Checks on closely-linked
+concepts still share one due date, scheduled together at write time rather
+than drifting apart — when weighing due concepts here, a candidate that would
+naturally exercise a whole cluster at once is especially preferred over one
+touching only part of it, since each concept in the cluster still gets judged
+and recorded passed or failed independently. This is a preference that shapes
+which real topic comes next, never a license to invent a check-shaped
+candidate that wouldn't otherwise be a reasonable exercise in its own right.
 
 Passing updates that concept's `.index/sessions/<slug>/meta.yml` `status`
 field from `demonstrated` to `retained` (see "Fast index"). A concept that
 instead comes back wrong doesn't just quietly expire — mark the cold-run
 `status: failed` with `result` stating which session and what went wrong,
-and that feeds back into session selection as a priority candidate for a
-real new exercise, the same weight as an open gap. Every outcome is
+and that feeds back into session selection with the same weight as an open
+gap — weighed the same organic way as a due one, as a strong preference for
+a real next topic that leans on the concept again, never as a dedicated
+repair session. A failed check is not terminal: a later session that
+applies the concept correctly and unaided flips it to `status: passed`,
+appending (never overwriting) that session's evidence to `result`, and
+promotes the concept to `retained` like any other pass. Every outcome is
 recorded in `.index/cold-runs/<slug>.yml`'s `result` field — a retention
 check is never silently dropped once due, and never silently resolved
 without stating why.
@@ -390,16 +414,43 @@ genuinely overlap this domain; don't manufacture a link to them.
 
 ## Listening context (audio series)
 
-Separately from this repo, you listen to a 36-lesson Polish audio series
-narrated from Alan Hohn's *The Book of Kubernetes* (No Starch Press, 2022),
-delivered in order on request through a private pipeline. Its local
-catalogue is `~/github/electronics-openai/articles/book-of-kubernetes/`, one
-directory per lesson (`ch01-part1` … `ch20-part2`), each holding a
-`metadata.json` (`title`, `pages`, and `status.listening`: `listened`,
-`delivered` or `not_delivered`) and a `notes.md` beside it summarizing what
-that lesson actually covered. That repository is read-only from here —
-never modified, never committed to, never cloned or pulled; only read when
-present (when it isn't, say so and carry on without it).
+Separately from this repo, you learn by listening to Polish audio lessons
+from a private pipeline, the `<owner>/electronics-openai` repository (same
+owner as this repo's own remote). Three parts of it matter here:
+
+- **The Book of Kubernetes series** — 36 lessons narrated in order from Alan
+  Hohn's *The Book of Kubernetes* (No Starch Press, 2022), `ch01-part1` …
+  `ch20-part2` under `articles/book-of-kubernetes/`. All 36 were listened by
+  2026-12-07, so the whole book is heard-but-not-practised background before
+  the first session here.
+- **The NGINX Cookbook series** — 18 lessons from Derek De Jonghe's *NGINX
+  Cookbook* (3rd ed., O'Reilly, 2024) under `articles/nginx-cookbook/`, still
+  in progress. Only `ch11-part1`/`ch11-part2` (Containers/Microservices:
+  NGINX as an API gateway, DNS SRV records, the official image and a
+  Dockerfile, configuration through environment variables, F5's NGINX
+  Ingress Controller) and `ch12` (high availability: a floating IP held by
+  keepalived over VRRP, the same idea an HA control plane's endpoint can
+  use) touch this repo's scope.
+- **Single magazine-article lessons** — `catalog/index.json` lists every
+  article lesson with `title` and `status.listening`; the few about
+  Kubernetes or containers (for example iX's "Kubernetes 1.35 bringt
+  In-Place-Pod-Updates" and "GPU-Scheduling mit Kubernetes", listened, and
+  "Der Weg von der Ingress API zur Gateway API", queued) count the same way.
+
+Each series lesson directory holds a `metadata.json` (`title`, `pages`, and
+`status.listening`: `listened`, `delivered` or `not_delivered`) and a
+`notes.md` beside it summarizing what that lesson actually covered; for an
+article lesson, its `catalog/index.json` title is enough. Read
+them from `~/github/electronics-openai/` when that checkout exists (Claude
+running on the host); inside the devcontainer it doesn't, so read them from
+a throwaway sparse clone instead, with the same `GITHUB_TOKEN` gate and the
+same ephemeral discipline as the sibling-repo check (see
+`.skills/session-select.md`'s step 1d for the exact commands): only the
+`metadata.json`/`notes.md` files and `catalog/index.json` are checked out,
+under `.tmp/`, and the clone is deleted before the step ends. That repository
+is read-only from here — never modified, committed to or pushed, and no
+clone of it is kept between steps; when neither source is available, say so
+and carry on without it.
 
 - At session selection (see `.skills/session-select.md`), read every
   lesson's `status.listening` and, for each `listened` lesson, its title and
@@ -413,12 +464,13 @@ present (when it isn't, say so and carry on without it).
   cluster or the node to do, based on what you heard, then let the real
   cluster answer. A mismatch between the heard model and the observed
   behavior is a `corrections` item like any other.
-- Prefer exercises that follow the listened chapters: among otherwise
-  comparable candidates, one that puts the most recently listened lessons
-  into practice ranks higher, and the select agent names which lesson a
-  candidate follows. This is a preference, never a gate — the prerequisite
-  chain in `.index/` still decides what's ready, and a topic the series
-  hasn't reached yet is still fair game.
+- Prefer exercises that follow listened lessons: among otherwise comparable
+  candidates, one that puts a listened lesson into practice ranks higher, and
+  the select agent names which lesson a candidate follows. With the whole book
+  heard, follow its order — Part I, making and using containers (chapters
+  1–5); Part II, containers in Kubernetes (6–17); Part III, performant
+  Kubernetes (18–20) — rather than recency. This is a preference, never a gate
+  — the prerequisite chain in `.index/` still decides what's ready.
 - The book is from 2022 and is partly outdated against the cluster versions
   used here. Where a session touches such a point, say so explicitly and
   verify against the live cluster and current docs rather than the book —
@@ -426,12 +478,18 @@ present (when it isn't, say so and carry on without it).
   1.24), PodSecurityPolicy (removed in 1.25, replaced by Pod Security
   Admission), long-lived service-account token Secrets created automatically
   (replaced by projected, time-bound tokens), Ingress as the only
-  north-south API (Gateway API is now GA), iptables as kube-proxy's only
-  mode (nftables mode now exists), and cgroup v1 (the hosts here use cgroup
-  v2). Record a confirmed divergence in the session's notes file where it
-  matters, never in the audio catalogue; a suspected one the session didn't
-  get to verify goes to `.index/open-gaps/outdated-source-claims/` so it
-  stays visible to session selection.
+  north-south API (Gateway API is GA, and the community Ingress NGINX
+  controller was retired in March 2026 — no further releases or security
+  fixes), iptables as kube-proxy's only mode (nftables mode is GA since
+  1.33; the IPVS mode is deprecated since 1.35, its removal planned for
+  1.40), cgroup v1 (since 1.35 kubelet refuses to start on a cgroup v1 node
+  by default; the hosts here use cgroup v2), Service `externalIPs`
+  (deprecated in 1.36), and container resources fixed for a pod's lifetime
+  (in-place pod resize is GA since 1.35). Record a confirmed divergence in
+  the session's notes file where it matters, never in the audio catalogue;
+  a suspected one the session didn't get to verify goes to
+  `.index/open-gaps/outdated-source-claims/` so it stays visible to session
+  selection.
 
 ## Theory review
 
@@ -448,16 +506,21 @@ present (when it isn't, say so and carry on without it).
   `.index/schema.yml`); it gets a `.history/` entry and an `.index/sessions/`
   entry but no new exercise file and no notes file.
 - Your own books are optional theory references, never a substitute for the
-  live cluster or the current docs: in `~/Books/Computer Systems/`, *Kubernetes
-  in Action* (2nd ed.), *Kubernetes: Up and Running* (3rd ed.), *Kubernetes
-  Patterns*, *Production Kubernetes*, *Networking and Kubernetes*, *Learning
-  Helm*, *Programming Kubernetes* and *The Book of Kubernetes*; in
-  `~/Books/Security & Networking/`, *Hacking Kubernetes*. Point to a chapter
-  by title when it's the best deeper reading for a topic (in "Reference
-  recommendations" at close, or when you ask), noting when its edition
-  predates a change that matters. They are read-only: never copy their text
-  into chat, a notes file or anywhere in this repo, and never touch the
-  library itself.
+  live cluster or the current docs: in `~/Books/Computer Systems/`,
+  *Kubernetes in Action* (2nd ed., 2026 — the most current of them),
+  *Kubernetes: Up and Running* (3rd ed., 2022), *Kubernetes Patterns* (1st
+  ed., 2019), *Production Kubernetes*, *Networking and Kubernetes*, *Learning
+  Helm*, *Programming Kubernetes*, *The Book of Kubernetes* (already heard
+  in full, see "Listening context") and the *NGINX Cookbook* (chapter 11 for
+  NGINX in containers and its Ingress Controller); in `~/Books/Security &
+  Networking/`, *Hacking Kubernetes* — an incomplete early-release copy
+  holding chapters 1–5 of 10, so never point to a later chapter. Point to a
+  chapter by title when it's the best deeper reading for a topic (in
+  "Reference recommendations" at close, or when you ask), noting when its
+  edition predates a change that matters. The library lives on the host, so
+  inside the devcontainer these are named, not opened. They are read-only:
+  never copy their text into chat, a notes file or anywhere in this repo,
+  and never touch the library itself.
 
 ## Session planning
 
@@ -578,14 +641,14 @@ present (when it isn't, say so and carry on without it).
   Do not offer something that depends on a concept not yet implemented,
   except a missing-prerequisite stepping-stone toward a named future target —
   name the larger target and why the intermediate is the right entry point.
-- When a concept has a due, still-pending retention check (see "Retention
-  checks"), prefer a candidate that would naturally put it to use again —
-  as a prerequisite, a point of comparison, or a building block — over an
-  otherwise equally-good candidate that wouldn't, so it gets a real chance
-  to be exercised again soon. State this explicitly when it's a factor in
-  the ranking. Never invent a candidate whose only real purpose is
-  exercising that concept; it has to be a reasonable next topic in its own
-  right that happens to touch it.
+- When a concept has a due, still-pending or a failed retention check (see
+  "Retention checks"), prefer a candidate that would naturally put it to use
+  again — as a prerequisite, a point of comparison, or a building block — over
+  an otherwise equally-good candidate that wouldn't, so it gets a real chance
+  to be exercised again soon. State this explicitly when it's a factor in the
+  ranking. Never invent a candidate whose only real purpose is exercising that
+  concept; it has to be a reasonable next topic in its own right that happens
+  to touch it.
 - When a candidate follows a lesson you've already listened to (see
   "Listening context"), name the lesson and prefer it over an otherwise
   equally-good candidate that doesn't — the goal is to turn what you've
@@ -997,8 +1060,8 @@ directory, `Write`/`rm` any future-target files it affects, `Edit` a branch
 file only if this session extends or opens it, revise an older session's
 fields only when specifically warranted — and, if this session's own
 `prerequisites.yml` or `uses_concepts.yml` names a concept with a pending
-retention check, credit or fail that organic evidence in the same pass (see
-"Retention checks").
+or failed retention check, credit or fail that organic evidence in the same
+pass (see "Retention checks").
 
 Two sequential agent calls:
 1. **Write agent** (fork, `.skills/session-close.md`) — writes the notes
@@ -1052,35 +1115,45 @@ publishing anywhere beyond the local repository is your manual decision.
 
 The reference is current Kubernetes — the minor version kind's default node
 image and the kubeadm packages ship at the time of a session (1.37 when this
-repo was set up, late 2026) — always confirmed against the live cluster
-(`kubectl version`, `kubectl api-resources`, `kubectl explain`) and the
-official docs for that version, never against memory or an older book.
+repo was set up in November 2026; 1.38 reached its release candidates in
+December 2026, and a new minor arrives roughly every four months) — always
+confirmed against the live cluster (`kubectl version`, `kubectl
+api-resources`, `kubectl explain`) and the official docs for that version,
+never against memory or an older book. kind's default node image can trail
+the newest release, so the two targets may run different minors; say which
+each exercise used.
 
 - Containers from Linux primitives: processes, namespaces, cgroups (v2),
   overlay filesystems and image layers, a container runtime's job — enough
   to see what a pod really is on a node (the audio series' Part I territory).
-- Pods and controllers: Pod lifecycle, labels and selectors, ReplicaSets,
-  Deployments and rollouts, DaemonSets, StatefulSets, Jobs and CronJobs,
-  ownership and garbage collection.
+- Pods and controllers: Pod lifecycle, init and native sidecar containers,
+  labels and selectors, ReplicaSets, Deployments and rollouts, DaemonSets,
+  StatefulSets, Jobs and CronJobs, ownership and garbage collection.
 - Services and traffic: ClusterIP/NodePort/LoadBalancer/headless Services,
-  EndpointSlices, cluster DNS, Ingress, and the Gateway API.
+  EndpointSlices, cluster DNS, the Gateway API as the current north-south
+  API, and Ingress as the older one it replaces (the community Ingress NGINX
+  controller is retired; an Ingress exercise uses a maintained controller).
 - Networking: the pod network model, what a CNI plugin does, overlay versus
-  routed networking, kube-proxy modes, NetworkPolicy.
+  routed networking, kube-proxy modes (nftables, iptables; IPVS only as the
+  deprecated one), NetworkPolicy.
 - Storage: volumes, PersistentVolumes and claims, StorageClasses and dynamic
   provisioning, CSI at the level of what it does on a node.
 - Configuration and Secrets: ConfigMaps, Secrets and what they do and do not
   protect, projected volumes, environment injection.
 - Access control: authentication (certificates, service-account tokens),
-  RBAC, admission (Pod Security Admission, validating admission policies).
-- Scheduling and resources: requests and limits, QoS classes, priority and
-  preemption, taints and tolerations, affinity and topology spread,
-  LimitRanges and ResourceQuotas, node pressure and eviction.
+  RBAC, admission (Pod Security Admission, validating admission policies),
+  user namespaces for pods.
+- Scheduling and resources: requests and limits, QoS classes, in-place pod
+  resize, priority and preemption, taints and tolerations, affinity and
+  topology spread, LimitRanges and ResourceQuotas, node pressure and
+  eviction.
 - Probes and resiliency: liveness/readiness/startup probes, restart
   behavior, PodDisruptionBudgets, graceful termination.
 - Node operations and kubeadm: kubelet and systemd, containerd/CRI-O and
-  `crictl`, static pods, building a cluster with kubeadm, certificates and
-  kubeconfigs, etcd (backup, restore, membership), cordon/drain/upgrade,
-  losing a node.
+  `crictl` (including the cgroup driver the runtime reports to kubelet —
+  from 1.38 kubelet is planned to take it only from the runtime), static
+  pods, building a cluster with kubeadm, certificates and kubeconfigs, etcd
+  (backup, restore, membership), cordon/drain/upgrade, losing a node.
 - Extending the API: CustomResourceDefinitions, the controller/operator
   pattern and its reconcile loop.
 - Observability: events, logs, `kubectl top`/metrics-server, reading a

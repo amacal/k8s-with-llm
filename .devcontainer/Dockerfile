@@ -14,13 +14,13 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 #   crictl   https://github.com/kubernetes-sigs/cri-tools/releases
 #   etcd     https://github.com/etcd-io/etcd/releases
 #   yq       https://github.com/mikefarah/yq/releases
-ARG KUBECTL_VERSION=v1.37.2
+ARG KUBECTL_VERSION=v1.37.4
 ARG KIND_VERSION=v0.33.0
-ARG HELM_VERSION=v4.3.2
-ARG K9S_VERSION=v0.51.0
+ARG HELM_VERSION=v4.3.3
+ARG K9S_VERSION=v0.60.0
 ARG CRICTL_VERSION=v1.37.0
-ARG ETCD_VERSION=v3.7.3
-ARG YQ_VERSION=v4.54.3
+ARG ETCD_VERSION=v3.7.4
+ARG YQ_VERSION=v4.55.1
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates curl git ripgrep jq tzdata python3 python3-yaml \

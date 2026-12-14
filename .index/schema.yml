@@ -148,10 +148,14 @@ directory_layout:
       dedicated retention-check session or task — checked by session-select at the start
       of every session thereafter only to weigh candidate topics (see CLAUDE.md's
       'Retention checks' and 'Session selection'), any with due_date <= today and
-      status: pending named so a candidate that would naturally exercise it again can be
-      preferred, never surfaced as a task of its own. Resolved only as a side effect of
-      whichever later session's own close organically exercised the concept: status edited
-      to passed or failed and result filled in that session's own close — never deleted
+      status: pending, and any with status: failed, named so a candidate that would
+      naturally exercise it again can be preferred, never surfaced as a task of its own.
+      Resolved only as a side effect of whichever later session's own close organically
+      exercised the concept (via its uses_concepts.yml or prerequisites.yml): status edited
+      to passed or failed and result filled in that session's own close. failed is not
+      terminal — a later correct, unaided use flips it to passed, its evidence line appended
+      after the failure line. A foundational concept with no check that a session visibly
+      gets wrong gets a new file written directly at status: failed. Never deleted
       afterward, unlike future-targets: a resolved check is itself the permanent evidence
       record this whole mechanism exists to produce. On passed, the concept's own
       sessions/<slug>/meta.yml status field is promoted from demonstrated to retained in
@@ -223,13 +227,15 @@ computed_queries:
   by_date: 'grep -l "date: \"<YYYY-MM-DD>\"" .index/sessions/*/meta.yml'
   future_targets_list: "ls .index/future-targets/"
   branch_membership: 'grep -l "<exact Concept Title>" .index/branches/*.yml'
-  cold_runs_due: "grep -l 'status: pending' .index/cold-runs/*.yml 2>/dev/null, then check each one's due_date against today — run at the start of every session-select, per CLAUDE.md's 'Retention checks'"
+  cold_runs_due: "grep -l 'status: pending' .index/cold-runs/*.yml 2>/dev/null, then check each one's due_date against today; plus grep -l 'status: failed' .index/cold-runs/*.yml (failed checks are always live, regardless of date) — run at the start of every session-select, per CLAUDE.md's 'Retention checks'"
   status_lookup: "grep -h '^status:' .index/sessions/*/meta.yml | sort | uniq -c   (demonstrated vs. retained counts — how much of the done-set has actually survived a retention check)"
 
 # ---------------------------------------------------------------------------
 # validation: no script (deliberate choice — see CLAUDE.md's Tooling section for why).
 # An agent runs these checks directly with Grep/Glob as part of closing/verifying a
-# session. Each check below is phrased as something a Grep/Glob call can answer directly.
+# session. Each check below is phrased as something a Grep/Glob call can answer directly,
+# except the YAML well-formedness check, which no Grep can answer and is therefore the one
+# documented read-only parse command (it only reads; it never writes or reformats a file).
 # ---------------------------------------------------------------------------
 validation:
   checks:
@@ -246,4 +252,4 @@ validation:
     - "every cold-runs/<slug>.yml's concept field resolves to a real sessions/*/meta.yml title"
     - "no cold-runs/<slug>.yml is ever deleted — status pending/passed/failed are the only transitions, never a removed file"
     - "every cross_repo_links.yml entry's repo/title pair, if independently re-checked, is plausible against that sibling's own current .index/ (spot-check, not exhaustive) — evidence_status_there is never a guess"
-    - "every .yml file is well-formed YAML: a file whose entire content is the empty marker is checked by Grep for exactly the single line `—` (minimal YAML parsers reject a bare top-level scalar, so it is never fed to one); every other file is parsed with a real YAML parser (this devcontainer ships python3 with PyYAML, used as a direct one-line parse of that file, never a loop over the tree; Perl's CPAN::Meta::YAML is the fallback elsewhere)"
+    - "every .yml file is well-formed YAML: a file whose entire content is the empty marker is checked by Grep for exactly the single line `—` (minimal YAML parsers reject a bare top-level scalar, so it is never fed to one); every other file written or edited this session (.history entry, sessions/<slug>/*.yml, any cold-run, open-gap, branch or future-target file) is parsed with a real YAML parser — one read-only command over exactly those paths, never a loop over the whole tree, e.g. python3 -I -c 'import sys,yaml; [yaml.safe_load(open(p)) for p in sys.argv[1:]]' <paths> (this devcontainer ships python3 with PyYAML; Perl's CPAN::Meta::YAML is the fallback elsewhere), its output quoted in the report; a parse failure is fixed with Edit, never by letting the command rewrite the file"
