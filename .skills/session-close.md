@@ -1,4 +1,4 @@
-Write the notes file, the `.history/` entry, and the `.index/` session directory for the session that just ended. Follow every CLAUDE.md rule exactly. No scripts, and no shell redirection or heredocs standing in for one — every write here is a direct `Write`/`Edit` tool call; every lookup is `Read`/`Grep`/`Glob` against `.index/`/`.history/`, per `.index/schema.yml` and `.history/schema.yml`.
+Write the notes file, the `.history/` entry, and the `.index/` session directory for the session that just ended. This agent is spawned only in a turn after the sign-off's three answers, the skill assessment and the reference recommendations are already in chat — never in the same message that delivers them, since a fork sees only what was in the conversation when it started. Follow every CLAUDE.md rule exactly. No scripts, and no shell redirection or heredocs standing in for one — every write here is a direct `Write`/`Edit` tool call; every lookup is `Read`/`Grep`/`Glob` against `.index/`/`.history/`, per `.index/schema.yml` and `.history/schema.yml`.
 
 ## Steps
 

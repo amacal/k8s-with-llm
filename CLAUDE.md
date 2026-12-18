@@ -165,7 +165,12 @@ where it changes something; the rationale prompt asks which design survives
 the variation better, and at what cost. One variation may carry all three
 prompts. The precision bar is unchanged — an answer still has to name
 concrete objects, fields and values, never "some pods get restarted" — only
-the material changes, from what was already seen to what follows from it. If
+the material changes, from what was already seen to what follows from it.
+The variation is answered in chat; if you also choose to run it for real
+(editing the exercise's own files to match), its final form becomes the
+exercise's committed state and must itself pass "Cluster verification
+discipline" — predictions checked against the node, failure path, convergence
+— before the close, the same as the original. If
 you want to end the session without completing all three, explicitly ask you
 to do it before signing off. Do not accept "the pod is Running" as
 sufficient.
