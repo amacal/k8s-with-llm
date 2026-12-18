@@ -1,0 +1,5 @@
+claim: "On a real qemu-kubeadm node a pod's cgroup path is rooted at the machine's own cgroup root (not nested under a docker-<id>.scope) and a memory limit and any system-wide OOM act against that node's own memory rather than the whole shared host"
+status: "confirmed nested under /system.slice/docker-<id>.scope with a shared host kernel on kind-local; not yet verified on a qemu-kubeadm node"
+evidence:
+  - ".history/2026-12/2026-12-18-anatomy-of-a-pod-on-a-node-namespaces-and-cgroups-underneath-kind-local.yml completed (dmesg on pod-anatomy-worker showed the docker-<id>.scope prefix)"
+  - "kind-local/pod-anatomy.md Edge cases"

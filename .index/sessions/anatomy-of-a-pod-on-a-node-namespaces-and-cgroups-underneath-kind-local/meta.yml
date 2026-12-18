@@ -1,0 +1,6 @@
+title: "Anatomy of a Pod on a Node: Namespaces and cgroups Underneath (kind-local)"
+kind: implementation
+status: demonstrated
+target: kind-local
+file: kind-local/pod-anatomy/
+date: "2026-12-18"

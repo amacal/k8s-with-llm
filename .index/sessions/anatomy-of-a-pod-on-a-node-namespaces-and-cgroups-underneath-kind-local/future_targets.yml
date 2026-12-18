@@ -1,0 +1,3 @@
+- "In-Place Pod Resize of CPU and Memory Limits (kind-local)"
+- "Container Isolation by Hand on a Real Kernel: unshare and cgroup v2 Before Kubernetes (qemu-kubeadm)"
+- "QoS Classes and Eviction Under Node Memory Pressure (qemu-kubeadm)"

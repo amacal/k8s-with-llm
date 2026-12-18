@@ -1,0 +1,6 @@
+title: "Container Isolation by Hand on a Real Kernel: unshare and cgroup v2 Before Kubernetes (qemu-kubeadm)"
+status: not-completed
+mentioned_by:
+  - "Anatomy of a Pod on a Node: Namespaces and cgroups Underneath (kind-local)"
+evidence:
+  - ".history/2026-12/2026-12-18-anatomy-of-a-pod-on-a-node-namespaces-and-cgroups-underneath-kind-local.yml not_completed (cross-target counterpart for the nested cgroup root and shared kernel kind fakes)"

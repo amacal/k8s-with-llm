@@ -1,0 +1,1 @@
+Traced a bare busybox Pod onto a kind worker node: the pause sandbox and its shared net/uts/ipc namespaces versus per-container pid/mnt, the QoS-sliced cgroup path, memory.max/cpu.max written from limits, and a group OOM kill at the memory limit compared with an unlimited BestEffort pod

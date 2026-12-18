@@ -1,0 +1,6 @@
+title: "In-Place Pod Resize of CPU and Memory Limits (kind-local)"
+status: not-completed
+mentioned_by:
+  - "Anatomy of a Pod on a Node: Namespaces and cgroups Underneath (kind-local)"
+evidence:
+  - ".history/2026-12/2026-12-18-anatomy-of-a-pod-on-a-node-namespaces-and-cgroups-underneath-kind-local.yml not_completed and open_questions (API server rejected changing resources on a running Pod)"

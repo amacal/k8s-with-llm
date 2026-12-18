@@ -1,0 +1,6 @@
+title: "QoS Classes and Eviction Under Node Memory Pressure (qemu-kubeadm)"
+status: not-completed
+mentioned_by:
+  - "Anatomy of a Pod on a Node: Namespaces and cgroups Underneath (kind-local)"
+evidence:
+  - ".history/2026-12/2026-12-18-anatomy-of-a-pod-on-a-node-namespaces-and-cgroups-underneath-kind-local.yml notes (\"Future targets also named by the plan: QoS Classes and Eviction Under Node Memory Pressure (qemu-kubeadm).\" — named by the plan agent, with QoS deliberately kept to cgroup placement this session because kind nodes report the whole host as capacity)"
